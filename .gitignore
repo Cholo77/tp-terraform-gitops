@@ -1,0 +1,7 @@
+.DS_Store
+
+# Terraform local state/cache
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup

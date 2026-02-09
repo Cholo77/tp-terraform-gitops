@@ -1,0 +1,36 @@
+stages:
+  - create_file
+  - terraform
+  - build
+
+create_simple_file:
+  stage: create_file
+  tags:
+    - laptop-runner
+  script:
+    - mkdir -p output
+    - echo "fichier cree depuis gitlab ci" > output/demo.txt
+  artifacts:
+    paths:
+      - output/demo.txt
+
+terraform_generate_inventory:
+  stage: terraform
+  tags:
+    - laptop-runner
+  script:
+    - terraform -chdir=terraform init
+    - terraform -chdir=terraform apply -auto-approve
+    - cat terraform/ansible_inputs/inventory.yaml
+    - cat terraform/ansible_inputs/inventory_static.yaml
+  artifacts:
+    paths:
+      - terraform/ansible_inputs/inventory.yaml
+      - terraform/ansible_inputs/inventory_static.yaml
+
+build_code:
+  stage: build
+  tags:
+    - laptop-runner
+  script:
+    - echo "remplace cette commande par ton build reel (xcodebuild, make, npm run build, etc.)"
